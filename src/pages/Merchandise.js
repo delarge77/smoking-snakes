@@ -46,7 +46,7 @@ const PageTitle = styled(motion.h1)`
   text-align: center;
   margin-bottom: 3rem;
   color: #ff0000;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 3px;

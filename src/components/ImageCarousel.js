@@ -200,7 +200,7 @@ const CarouselContent = styled(motion.div)`
 const CarouselSubtitle = styled(motion.p)`
   font-size: 2rem;
   font-weight: 700;
-  font-family: 'Orbitron', 'Arial Black', 'Helvetica Bold', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   margin-bottom: 1rem;
   color: #ffffff;
   text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 0, 0, 0.8);

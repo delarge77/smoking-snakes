@@ -16,6 +16,17 @@ const GlobalStyle = createGlobalStyle`
     color: #ffffff;
     font-family: 'Inter', sans-serif;
   }
+
+  h1, h2 {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
   
   body {
     background: #000000 !important;

@@ -15,7 +15,7 @@ const PageTitle = styled.h1`
   color: #ff0000;
   text-align: center;
   margin-bottom: 4rem;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 3px;
@@ -177,30 +177,20 @@ const ChannelButton = styled.a`
   }
 `;
 
-const VideoHeroSection = styled.div`
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  margin-bottom: 3rem;
-  border-radius: 0;
-  overflow: hidden;
-  border: none;
-  box-shadow: none;
-  
-  @media (max-width: 768px) {
-    margin-bottom: 2rem;
-  }
-`;
-
-const HeroVideo = styled.video`
-  width: 100vw;
-  height: auto;
-  display: block;
-  background: #000000;
-  object-fit: cover;
-`;
-
 const Videos = () => {
   const [videos] = useState([
+    {
+      id: 8,
+      videoId: "00NsQs0wI5s"
+    },
+    {
+      id: 9,
+      videoId: "BASxm4fQ04k"
+    },
+    {
+      id: 10,
+      videoId: "M8ErSftYGKQ"
+    },
     {
       id: 1,
       videoId: "x5H0ZrR5daw"
@@ -241,19 +231,6 @@ const Videos = () => {
       </Helmet>
       <VideosContainer>
         <PageTitle>Videos</PageTitle>
-
-        <VideoHeroSection>
-          <HeroVideo 
-            autoPlay 
-            muted 
-            loop 
-            playsInline
-            controls={false}
-          >
-            <source src="/sitevideo.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </HeroVideo>
-        </VideoHeroSection>
 
         <VideosGrid>
           {videos.map((video) => (

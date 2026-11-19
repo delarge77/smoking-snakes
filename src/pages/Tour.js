@@ -20,7 +20,7 @@ const PageTitle = styled(motion.h1)`
   text-align: center;
   margin-bottom: 3rem;
   color: #ff0000;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 3px;
@@ -76,7 +76,7 @@ const TourDate = styled.div`
   font-weight: 600;
   font-size: 1.1rem;
   margin-bottom: 1rem;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 10px rgba(0, 0, 0, 0.5);
@@ -86,7 +86,7 @@ const TourTitle = styled.h3`
   font-size: 1.8rem;
   margin-bottom: 1rem;
   color: #ffffff;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -158,7 +158,7 @@ const TicketButton = styled.button`
 const TicketPrice = styled.span`
   color: #ffffff;
   font-weight: 700;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-size: 1.2rem;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -170,7 +170,7 @@ const SectionTitle = styled(motion.h2)`
   text-align: center;
   margin-bottom: 2rem;
   color: #ff0000;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -208,7 +208,7 @@ const ShowDate = styled.span`
   font-weight: 600;
   width: 80px;
   flex-shrink: 0;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 `;
@@ -380,6 +380,15 @@ const allTours = [
     available: true,
     ticketUrl: "https://www.gigantic.com/mayhem-rock-festival-tickets",
     backgroundImage: "https://cdn2.gigantic.com/static/images/event/820x500/mayhem_rock_festival_2026_nottingham-7597520827.jpg"
+  },
+  {
+    id: 12,
+    date: "May 27, 2027",
+    displayDate: "27th–30th May 2027",
+    title: "Call of the Wild",
+    location: "Lincolnshire Showground, Grange de Lings, Lincoln",
+    ticketUrl: "https://callofthewildfestival.com",
+    available: true
   }
 ];
 
@@ -456,23 +465,29 @@ const Tour = () => {
             >
               <TourDate>
                 <FaCalendarAlt />
-                {tour.date}
+                {tour.displayDate || tour.date}
               </TourDate>
               <TourTitle>{tour.title}</TourTitle>
               <TourLocation>
                 <FaMapMarkerAlt />
                 {tour.location}
               </TourLocation>
-              <TourDetails>
-                <DetailItem>
-                  <FaClock />
-                  {tour.time}
-                </DetailItem>
-                <DetailItem>
-                  <FaUsers />
-                  {tour.capacity}
-                </DetailItem>
-              </TourDetails>
+              {(tour.time || tour.capacity) && (
+                <TourDetails>
+                  {tour.time && (
+                    <DetailItem>
+                      <FaClock />
+                      {tour.time}
+                    </DetailItem>
+                  )}
+                  {tour.capacity && (
+                    <DetailItem>
+                      <FaUsers />
+                      {tour.capacity}
+                    </DetailItem>
+                  )}
+                </TourDetails>
+              )}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <TicketPrice>{tour.ticketPrice}</TicketPrice>
                 {tour.available ? (

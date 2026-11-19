@@ -15,40 +15,17 @@ import Contact from './pages/Contact';
 import Merchandise from './pages/Merchandise';
 import Videos from './pages/Videos';
 import Discography from './pages/Discography';
+import Photos from './pages/Photos';
 
 // Hooks
 import useScrollToTop from './hooks/useScrollToTop';
 
 const AppContainer = styled.div`
   min-height: 100vh;
-  background-image: url('/background.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background: #000000;
   color: #ffffff;
   font-family: 'Inter', sans-serif;
   position: relative;
-  
-  &::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.6);
-    z-index: 1;
-  }
-  
-  @media (max-width: 768px) {
-    background-attachment: scroll;
-  }
-  
-  @media (max-width: 480px) {
-    background-size: cover;
-    background-position: center center;
-  }
 `;
 
 const MainContent = styled(motion.main)`
@@ -90,6 +67,7 @@ function App() {
               <Route path="/discography" element={<Discography />} />
               <Route path="/tour" element={<Tour />} />
               <Route path="/about" element={<About />} />
+              <Route path="/photos" element={<Photos />} />
               <Route path="/contact" element={<Contact />} />
             </Routes>
           </MainContent>

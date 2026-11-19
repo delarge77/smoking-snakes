@@ -1,10 +1,8 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
-import { FaPlay, FaSpotify, FaApple, FaYoutube, FaInstagram, FaTiktok } from 'react-icons/fa';
+import { FaSpotify, FaApple, FaYoutube } from 'react-icons/fa';
 import { Helmet } from 'react-helmet-async';
-import ImageCarousel from '../components/ImageCarousel';
 
 const HomeContainer = styled.div`
   min-height: 100vh;
@@ -20,21 +18,131 @@ const HomeContainer = styled.div`
 
 
 
-const HeroSection = styled.section`
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+const Stage = styled.section`
   position: relative;
+  display: flex;
+  align-items: flex-start;
   overflow: hidden;
-  
-  @media (max-width: 768px) {
-    min-height: 50vh;
+  background: #000000;
+`;
+
+const LiveBanner = styled.img`
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% center;
+  opacity: 0.58;
+`;
+
+const StageShade = styled.div`
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.42) 38%, rgba(0, 0, 0, 0.12) 68%, rgba(0, 0, 0, 0.28) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, transparent 16%, transparent 72%, #000000 100%);
+`;
+
+const AlbumBanner = styled.div`
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(320px, 520px) minmax(320px, 1fr);
+  gap: 3.5rem;
+  align-items: center;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 2rem 2.5rem 3rem;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.25rem 1rem 2rem;
+    justify-items: center;
   }
-  
-  @media (max-width: 480px) {
-    min-height: 40vh;
+`;
+
+const CoverImage = styled.img`
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  @media (max-width: 860px) {
+    width: min(92vw, 520px);
+  }
+`;
+
+const BannerCopy = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+
+  @media (max-width: 860px) {
+    align-items: center;
+    text-align: center;
+  }
+`;
+
+const BannerKicker = styled.p`
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #f3f3f3;
+  margin-bottom: 1.1rem;
+`;
+
+const BannerTitle = styled.h1`
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  letter-spacing: 0.14em;
+  color: #ff1a1a;
+  line-height: 1.05;
+  margin-bottom: 1.4rem;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+`;
+
+const BannerLine = styled.p`
+  font-family: 'Big Shoulders Display', 'Oswald', sans-serif;
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 1.45rem;
+  max-width: 40rem;
+  line-height: 1.75;
+  margin-bottom: 0;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 8px rgba(255, 255, 255, 0.85),
+    0 1px 2px rgba(0, 0, 0, 0.95),
+    0 0 14px rgba(0, 0, 0, 0.9),
+    0 0 28px rgba(0, 0, 0, 0.75);
+  animation: quoteNeon 3.6s ease-in-out infinite;
+
+  @keyframes quoteNeon {
+    0%,
+    100% {
+      text-shadow:
+        0 0 2px #fff,
+        0 0 8px rgba(255, 255, 255, 0.85),
+        0 1px 2px rgba(0, 0, 0, 0.95),
+        0 0 14px rgba(0, 0, 0, 0.9),
+        0 0 28px rgba(0, 0, 0, 0.75);
+    }
+    50% {
+      text-shadow:
+        0 0 3px #fff,
+        0 0 12px rgba(255, 255, 255, 0.95),
+        0 1px 2px rgba(0, 0, 0, 1),
+        0 0 18px rgba(0, 0, 0, 0.95),
+        0 0 36px rgba(0, 0, 0, 0.85);
+    }
   }
 `;
 
@@ -70,7 +178,7 @@ const HeroSubtitle = styled(motion.h2)`
   font-size: 1.5rem;
   margin-bottom: 2rem;
   color: #cccccc;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -141,15 +249,14 @@ const FeaturedSection = styled.section`
 `;
 
 const SectionTitle = styled(motion.h2)`
-  font-size: 2.5rem;
+  font-size: 1.7rem;
   text-align: center;
-  margin-bottom: 3rem;
-  color: #ff0000;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
-  font-weight: 600;
+  margin-bottom: 2.5rem;
+  color: #f4f4f4;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  text-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+  letter-spacing: 0.28em;
   
   @media (max-width: 768px) {
     font-size: 2rem;
@@ -184,17 +291,15 @@ const FeaturedGrid = styled.div`
 `;
 
 const FeaturedCard = styled(motion.div)`
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
+  background: #050505;
+  border-radius: 0;
   padding: 2rem;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
+  border: 1px solid #1c1c1c;
+  transition: border-color 0.3s ease;
   
   &:hover {
-    transform: translateY(-5px);
-    border-color: #ff0000;
-    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+    border-color: #e10600;
   }
   
   @media (max-width: 768px) {
@@ -278,9 +383,78 @@ const CardLink = styled.a`
   }
 `;
 
+const AlbumPress = styled.section`
+  padding: 3.5rem 1.5rem 1rem;
+  background: #000000;
+  text-align: center;
+`;
+
+const PressKicker = styled.p`
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #ff1a1a;
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+`;
+
+const PressGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @media (max-width: 980px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const PressCard = styled.a`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.4rem 1.1rem 1.2rem;
+  border: 1px solid #1c1c1c;
+  background: #050505;
+  color: inherit;
+  text-decoration: none;
+  min-height: 100%;
+
+  &:hover {
+    border-color: #e10600;
+  }
+`;
+
+const PressSource = styled.p`
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  font-size: 0.95rem;
+`;
+
+const PressScore = styled.p`
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  color: #ff1a1a;
+  font-size: 1.35rem;
+  font-weight: 700;
+`;
+
+const PressQuote = styled.p`
+  color: #d8d8d8;
+  font-size: 0.98rem;
+  line-height: 1.55;
+`;
+
 const LatestRelease = styled.section`
-  padding: 3rem 2rem;
-  background: rgba(255, 255, 255, 0.02);
+  padding: 4rem 1.25rem 3rem;
+  background: #000000;
   text-align: center;
   
   @media (max-width: 768px) {
@@ -293,22 +467,18 @@ const LatestRelease = styled.section`
 `;
 
 const AlbumCover = styled(motion.div)`
-  width: 300px;
-  height: 300px;
+  width: 280px;
+  height: 280px;
   margin: 0 auto 2rem;
-  background: linear-gradient(45deg, #ff0000, #cc0000);
-  border-radius: 16px;
+  background: #111;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 4rem;
   color: #ffffff;
   cursor: pointer;
-  transition: all 0.3s ease;
-  
-  &:hover {
-    transform: scale(1.05);
-  }
+  border: 1px solid #1c1c1c;
   
   @media (max-width: 768px) {
     width: 250px;
@@ -380,19 +550,23 @@ const StreamingButton = styled.a`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.1);
+  background: #000000;
   color: #ffffff;
   text-decoration: none;
   padding: 0.8rem 1.5rem;
-  border-radius: 25px;
+  border-radius: 0;
+  border: 1px solid #2a2a2a;
   transition: all 0.3s ease;
   min-height: 44px;
   min-width: 44px;
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   
   &:hover {
-    background: rgba(255, 0, 0, 0.2);
-    color: #ff0000;
-    transform: translateY(-2px);
+    background: #e10600;
+    border-color: #e10600;
+    color: #ffffff;
   }
   
   @media (max-width: 768px) {
@@ -428,25 +602,23 @@ const BuyAlbumButton = styled.a`
   display: inline-flex;
   align-items: center;
   gap: 1rem;
-  background: linear-gradient(45deg, #ff0000, #cc0000);
+  background: transparent;
   color: #ffffff;
   text-decoration: none;
-  padding: 1.2rem 2rem;
-  border-radius: 30px;
-  font-size: 1.2rem;
-  font-weight: 700;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  padding: 1rem 1.6rem;
+  border-radius: 0;
+  border: 1px solid #e10600;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.14em;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
   min-height: 44px;
   min-width: 44px;
   
   &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(255, 0, 0, 0.5);
-    background: linear-gradient(45deg, #cc0000, #ff0000);
+    background: #e10600;
   }
   
   @media (max-width: 768px) {
@@ -483,10 +655,11 @@ const FrontiersLogo = styled.img`
 const AwardsSection = styled.div`
   text-align: center;
   margin: 3rem 0;
-  padding: 2rem;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem 1.5rem;
+  background: #050505;
+  border-radius: 0;
+  border-top: 1px solid #1c1c1c;
+  border-bottom: 1px solid #1c1c1c;
   
   @media (max-width: 768px) {
     margin: 2rem 0;
@@ -505,19 +678,19 @@ const AwardsText = styled.p`
   line-height: 1.7;
   max-width: 800px;
   margin: 0 auto;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
-  font-weight: 700;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.08em;
 `;
 
 const SpotifyPlayer = styled.section`
-  padding: 2rem 2rem;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  margin: 0.5rem 2rem;
+  padding: 3rem 1.25rem;
+  background: #000000;
+  border-radius: 0;
+  border: none;
+  margin: 0 auto;
+  max-width: 1180px;
   text-align: center;
   
   @media (max-width: 768px) {
@@ -532,14 +705,13 @@ const SpotifyPlayer = styled.section`
 `;
 
 const SpotifyPlayerTitle = styled.h2`
-  font-size: 2.5rem;
+  font-size: 1.7rem;
   margin-bottom: 2rem;
-  color: #ff0000;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  color: #f4f4f4;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  text-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+  letter-spacing: 0.28em;
   
   @media (max-width: 768px) {
     font-size: 2rem;
@@ -549,9 +721,9 @@ const SpotifyPlayerTitle = styled.h2`
 const SpotifyEmbedContainer = styled.div`
   max-width: 800px;
   margin: 0 auto;
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid #1c1c1c;
 `;
 
 const Home = () => {
@@ -563,9 +735,52 @@ const Home = () => {
 
       </Helmet>
       <HomeContainer>
-        <HeroSection>
-          <ImageCarousel />
-        </HeroSection>
+        <Stage>
+          <LiveBanner src="/photos/frontiers-live.jpg" alt="" />
+          <StageShade />
+          <AlbumBanner>
+            <CoverImage src="/all-lights-on-album-cover.jpg" alt="Smoking Snakes — All Lights On album cover" />
+            <BannerCopy>
+              <BannerKicker>New Album</BannerKicker>
+              <BannerTitle>All Lights On</BannerTitle>
+              <BannerLine>“NOTHING STAYS HIDDEN WHEN THE LIGHTS COME ON. The shadows run, secrets surface, and every flaw, fear, and fire inside us is exposed. This album is a raw flash of truth, like the blinding light in a horror flick when the killer is revealed, or the stage lights right before the first scream of feedback. There's no place to hide. No mask to wear. No safe darkness. All Lights On is where neon nightmares meet rock 'n' roll redemption. Electric, intense, and unfiltered, just the way it's meant to be.”</BannerLine>
+            </BannerCopy>
+          </AlbumBanner>
+        </Stage>
+
+        <AlbumPress>
+          <PressKicker>All Lights On</PressKicker>
+          <SectionTitle
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            Reviews
+          </SectionTitle>
+          <PressGrid>
+            <PressCard href="https://blabbermouth.net/reviews/all-lights-on" target="_blank" rel="noreferrer">
+              <PressSource>Blabbermouth</PressSource>
+              <PressScore>Dom Lawson</PressScore>
+              <PressQuote>“All Lights On is an absurdly entertaining rock ’n’ roll triumph.”</PressQuote>
+            </PressCard>
+            <PressCard href="https://cgcmrockradio.com/smoking-snakes-all-lights-on-album-review/" target="_blank" rel="noreferrer">
+              <PressSource>CGCM Rock Radio</PressSource>
+              <PressScore>MetalMike71</PressScore>
+              <PressQuote>“The sound is raw, unfiltered and it almost feels like a live show.”</PressQuote>
+            </PressCard>
+            <PressCard href="https://maximumvolumemusic.com/review-smoking-snakes-all-lights-on-2026/" target="_blank" rel="noreferrer">
+              <PressSource>Maximum Volume Music</PressSource>
+              <PressScore>Andy Thorley</PressScore>
+              <PressQuote>“This record shines into all the dark corners.”</PressQuote>
+            </PressCard>
+            <PressCard href="https://www.woodysrockreviews.co.uk/home/album-reviews/smoking-snakes-all-lights-on" target="_blank" rel="noreferrer">
+              <PressSource>Woody’s Rock Reviews</PressSource>
+              <PressScore>Woody</PressScore>
+              <PressQuote>“One of the year’s most entertaining melodic rock releases.”</PressQuote>
+            </PressCard>
+          </PressGrid>
+        </AlbumPress>
 
         <LatestRelease>
           <SectionTitle
@@ -634,7 +849,7 @@ const Home = () => {
             viewport={{ once: true }}
           >
             <iframe
-              style={{ borderRadius: '12px' }}
+              style={{ borderRadius: 0 }}
               src="https://open.spotify.com/embed/artist/4QanEE5Wrkq1JhWMpWKz4f?utm_source=generator"
               width="100%"
               height="352"

@@ -9,33 +9,9 @@ const DiscographyContainer = styled.div`
   padding: 0;
   max-width: 100%;
   margin: 0;
-  background-image: url('/background.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background: #000000;
   color: #fff;
   position: relative;
-  
-  &::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.6);
-    z-index: 1;
-  }
-  
-  @media (max-width: 768px) {
-    background-attachment: scroll;
-  }
-  
-  @media (max-width: 480px) {
-    background-size: cover;
-    background-position: center center;
-  }
 `;
 
 const PageTitle = styled(motion.h1)`
@@ -44,11 +20,11 @@ const PageTitle = styled(motion.h1)`
   margin: 0;
   padding: 4rem 2rem 2rem 2rem;
   color: #fff;
-  font-family: 'Arial Black', sans-serif;
-  font-weight: 900;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  background: rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.16em;
+  background: #000000;
   position: relative;
   z-index: 2;
   
@@ -431,7 +407,7 @@ const ReviewsTitle = styled(motion.h2)`
   text-align: center;
   margin-bottom: 3rem;
   color: #ff0000;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2px;

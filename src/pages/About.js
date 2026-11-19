@@ -21,7 +21,7 @@ const PageTitle = styled(motion.h1)`
   margin-bottom: 3rem;
   color: #ffffff;
   font-size: 3rem;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 3px;
@@ -57,7 +57,7 @@ const HeroDescription = styled.p`
   max-width: 800px;
   margin: 0 auto;
   line-height: 1.8;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-weight: 600;
   text-align: center;
   text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
@@ -72,7 +72,7 @@ const SectionTitle = styled(motion.h2)`
   text-align: left;
   margin-bottom: 2rem;
   color: #ffffff;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -165,7 +165,7 @@ const MemberName = styled.h3`
   font-size: 1.8rem;
   margin-bottom: 0.5rem;
   color: #ffffff;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -176,7 +176,7 @@ const MemberRole = styled.p`
   color: #ffffff;
   font-weight: 600;
   margin-bottom: 1rem;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   text-transform: uppercase;
   letter-spacing: 1px;
   font-size: 1.1rem;
@@ -203,7 +203,7 @@ const InstrumentTag = styled.span`
   border-radius: 12px;
   font-size: 0.9rem;
   font-weight: 600;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
+  font-family: 'Cinzel', 'Times New Roman', serif;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   border: 1px solid rgba(255, 255, 255, 1);

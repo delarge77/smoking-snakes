@@ -2,16 +2,15 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
-import { FaMusic, FaFacebook, FaTiktok, FaInstagram, FaYoutube, FaSpotify, FaApple, FaHeart } from 'react-icons/fa';
+import { FaFacebook, FaTiktok, FaInstagram, FaYoutube, FaSpotify, FaApple, FaPatreon } from 'react-icons/fa';
 import emailjs from '@emailjs/browser';
 
 const FooterContainer = styled.footer`
-  background: rgba(0, 0, 0, 0.95);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(255, 0, 0, 0.3);
-  padding: 3rem 2rem 2rem;
+  background: #000000;
+  border-top: 1px solid #161616;
+  padding: 2.5rem 1.5rem 1.75rem;
   position: relative;
-  z-index: 1000;
+  z-index: 2;
   
   @media (max-width: 768px) {
     padding: 2rem 1.5rem 1.5rem;
@@ -80,23 +79,24 @@ const SocialLinks = styled.div`
 `;
 
 const SocialIcon = styled.a`
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #f2f2f2;
+  font-size: 1.15rem;
   text-decoration: none;
-  transition: all 0.3s ease;
-  min-width: 44px;
-  min-height: 44px;
+  transition: color 0.2s ease;
+  min-width: 36px;
+  min-height: 36px;
   
   &:hover {
-    background: #ff0000;
-    color: #ffffff;
-    transform: translateY(-2px);
+    background: transparent;
+    color: #e10600;
+    transform: none;
   }
   
   @media (max-width: 480px) {
@@ -153,14 +153,13 @@ const NewsletterSection = styled.div`
 `;
 
 const NewsletterTitle = styled.h4`
-  color: #ffffff;
-  font-size: 1.2rem;
+  color: #f4f4f4;
+  font-size: 1rem;
   margin-bottom: 1rem;
-  font-family: 'Orbitron', 'Arial Black', sans-serif;
-  font-weight: 600;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  text-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+  letter-spacing: 0.22em;
   
   @media (max-width: 768px) {
     font-size: 1.1rem;
@@ -194,9 +193,9 @@ const NewsletterForm = styled.form`
 const NewsletterInput = styled.input`
   flex: 1;
   padding: 0.8rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #2a2a2a;
+  border-radius: 0;
+  background: #050505;
   color: #ffffff;
   font-size: 1rem;
   min-height: 44px;
@@ -207,7 +206,7 @@ const NewsletterInput = styled.input`
   
   &:focus {
     outline: none;
-    border-color: #64ffda;
+    border-color: #e10600;
   }
   
   @media (max-width: 480px) {
@@ -218,21 +217,23 @@ const NewsletterInput = styled.input`
 `;
 
 const NewsletterButton = styled.button`
-  background: linear-gradient(45deg, #ff0000, #cc0000);
+  background: transparent;
   color: #ffffff;
-  border: none;
+  border: 1px solid #e10600;
   padding: 0.8rem 1.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 0;
   cursor: pointer;
   transition: all 0.3s ease;
   min-height: 44px;
   min-width: 44px;
   
   &:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+    background: #e10600;
   }
   
   &:disabled {
@@ -291,7 +292,20 @@ const FooterBottom = styled.div`
 
 const Copyright = styled.p`
   color: #cccccc;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
+
+  a {
+    color: #f2f2f2;
+    text-decoration: none;
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+  }
+
+  a:hover {
+    color: #e10600;
+  }
   
   @media (max-width: 768px) {
     font-size: 0.9rem;
@@ -303,13 +317,19 @@ const Copyright = styled.p`
   }
 `;
 
-const MadeWithLove = styled.p`
-  color: #ff0000;
-  font-size: 0.9rem;
+const FooterSocials = styled.div`
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+`;
+
+const MadeWithLove = styled.p`
+  color: #8a8a8a;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
   
   @media (max-width: 480px) {
     font-size: 0.8rem;
@@ -383,11 +403,20 @@ const Footer = () => {
         </NewsletterSection>
 
         <FooterBottom>
+          <FooterSocials>
+            <SocialIcon href="https://facebook.com/smokingsnakesofsweden" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebook /></SocialIcon>
+            <SocialIcon href="https://instagram.com/smokingsnakesofsweden" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></SocialIcon>
+            <SocialIcon href="https://tiktok.com/@smokingsnakesofsweden" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><FaTiktok /></SocialIcon>
+            <SocialIcon href="https://youtube.com/@smokingsnakesofsweden" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><FaYoutube /></SocialIcon>
+            <SocialIcon href="https://open.spotify.com/artist/4QanEE5Wrkq1JhWMpWKz4f" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><FaSpotify /></SocialIcon>
+            <SocialIcon href="https://music.apple.com/us/artist/smoking-snakes/1618982403" target="_blank" rel="noopener noreferrer" aria-label="Apple Music"><FaApple /></SocialIcon>
+            <SocialIcon href="https://www.patreon.com/SmokingSnakes" target="_blank" rel="noopener noreferrer" aria-label="Patreon"><FaPatreon /></SocialIcon>
+          </FooterSocials>
           <Copyright>
-            © 2025 Smoking Snakes. All rights reserved. | Privacy Policy | Terms of Service
+            <Link to="/contact">Contact & bookings</Link>
           </Copyright>
           <MadeWithLove>
-            Made with <FaHeart /> for music lovers everywhere
+            Smoking Snakes 2026
           </MadeWithLove>
         </FooterBottom>
       </FooterContent>
