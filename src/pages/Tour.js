@@ -44,18 +44,30 @@ const TourGrid = styled.div`
 `;
 
 const TourCard = styled(motion.div)`
-  background: ${props => props.$backgroundImage 
-    ? `url(${props.$backgroundImage})`
-    : 'rgba(255, 255, 255, 0.05)'};
-  background-size: ${props => props.$backgroundImage ? 'contain' : 'cover'};
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: ${props => props.$backgroundImage ? 'rgba(0, 0, 0, 0.3)' : 'transparent'};
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 16px;
   padding: 2rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.3s ease;
   position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: ${props => (props.$backgroundImage ? "''" : 'none')};
+    position: absolute;
+    inset: 0;
+    background-image: ${props => (props.$backgroundImage ? `url(${props.$backgroundImage})` : 'none')};
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
   
   &:hover {
     transform: translateY(-5px);
@@ -399,7 +411,8 @@ const allTours = [
     title: "Call of the Wild",
     location: "Lincolnshire Showground, Grange de Lings, Lincoln",
     ticketUrl: "https://callofthewildfestival.com",
-    available: true
+    available: true,
+    backgroundImage: "/call-of-the-wild-2027.jpg"
   }
 ];
 
