@@ -382,6 +382,17 @@ const allTours = [
     backgroundImage: "https://cdn2.gigantic.com/static/images/event/820x500/mayhem_rock_festival_2026_nottingham-7597520827.jpg"
   },
   {
+    id: 13,
+    date: "March 6, 2027",
+    title: "Black & White Rock Party med Smoking Snakes & Bai Bang",
+    location: "Roy Restaurant Café & Bar - Mölndal",
+    time: "9:00 PM",
+    ticketPrice: "125 kr",
+    available: true,
+    ticketUrl: "https://billetto.se/e/black-white-rock-party-med-smoking-snakes-bai-bang-biljetter-2101546",
+    backgroundImage: "https://billetto.imgix.net/t8jw5e1pwewotac2heukrwmpjldn?w=1440&h=810&fit=crop&auto=compress%2Cformat&rect=0%2C16%2C3500%2C1969&s=3a055ab40bd4d47be45fbbac87cb89bc"
+  },
+  {
     id: 12,
     date: "May 27, 2027",
     displayDate: "27th–30th May 2027",

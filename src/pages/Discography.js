@@ -82,6 +82,9 @@ const AlbumCover = styled.div`
   background: linear-gradient(45deg, #000, #333);
   border-radius: 0;
   margin: 0;
+  margin-top: ${props => props.$alignTop ? '3rem' : '0'};
+  margin-left: ${props => props.$alignTop ? '2rem' : '0'};
+  align-self: ${props => props.$alignTop ? 'flex-start' : 'auto'};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -105,6 +108,7 @@ const AlbumCover = styled.div`
     height: 240px;
     border-radius: 12px;
     margin: 0 auto 1.5rem auto;
+    align-self: center;
   }
 `;
 
@@ -468,6 +472,19 @@ const FeaturedCard = styled(motion.div)`
   }
 `;
 
+const ReviewMark = styled.span`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff0000;
+`;
+
 const CardIcon = styled.div`
   font-size: 3rem;
   color: #ff0000;
@@ -584,6 +601,31 @@ const Discography = () => {
         { number: 11, title: "Rocking To The Morning Light", duration: "2:46" },
         { number: 12, title: "Lady Luck (Acoustic) - Japanese bonus track", duration: "2:44" }
       ]
+    },
+    {
+      id: 3,
+      title: "All Lights On",
+      year: "2026",
+      type: "Full-Length Album",
+      trackCount: 12,
+      duration: "34:53",
+      coverImage: "/all-lights-on-album-cover.jpg",
+      releaseDate: "July 10, 2026",
+      description: "Second full-length album, released through Frontiers Music and produced by Jack Stroem. Nothing stays hidden when the lights come on — neon nightmares meet rock 'n' roll redemption, electric, intense, and unfiltered.",
+      trackList: [
+        { number: 1, title: "103.1 The Scream – The 80's Late Night Radio Broadcast", duration: "0:55" },
+        { number: 2, title: "Don't Touch", duration: "3:14" },
+        { number: 3, title: "Trick Or Treat", duration: "3:06" },
+        { number: 4, title: "All I Need", duration: "3:30" },
+        { number: 5, title: "Look In Your Eyes", duration: "3:33" },
+        { number: 6, title: "Last Man Standing", duration: "3:04" },
+        { number: 7, title: "Screaming For More", duration: "3:14" },
+        { number: 8, title: "Broken Heart", duration: "3:21" },
+        { number: 9, title: "Nasty & Wild", duration: "3:14" },
+        { number: 10, title: "Turn On The Lights", duration: "3:48" },
+        { number: 11, title: "Pleasure & Pain", duration: "3:31" },
+        { number: 12, title: "The Last Nightmare", duration: "0:23" }
+      ]
     }
   ];
 
@@ -629,7 +671,7 @@ const Discography = () => {
                     </AlbumBackCover>
                   </DangerZoneAlbumCovers>
                 ) : (
-                <AlbumCover coverImage={album.coverImage}>
+                <AlbumCover coverImage={album.coverImage} $alignTop>
                   <FaMusic size={48} color="#ff0000" />
                 </AlbumCover>
                 )}
@@ -804,6 +846,93 @@ const Discography = () => {
                         Iron Mathew calls it "superb album of highly head-banging and immensely infectious heavy metal."
                       </CardDescription>
                       <CardLink href="https://metal-roos.com.au/smoking-snakes-danger-zone-album-review/" target="_blank" rel="noopener noreferrer">
+                        Read Full Review →
+                      </CardLink>
+                    </FeaturedCard>
+                  </FeaturedGrid>
+                </ReviewsSection>
+              )}
+
+              {album.id === 3 && (
+                <ReviewsSection>
+                  <ReviewsTitle
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8 }}
+                    viewport={{ once: true }}
+                  >
+                    Reviews
+                  </ReviewsTitle>
+
+                  <FeaturedGrid>
+                    <FeaturedCard
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.8, delay: 0.1 }}
+                      viewport={{ once: true }}
+                    >
+                      <CardIcon>
+                        <ReviewMark>Blabbermouth</ReviewMark>
+                      </CardIcon>
+                      <CardTitle>Blabbermouth - Rock 'n' Roll Triumph</CardTitle>
+                      <CardDescription>
+                        Dom Lawson calls All Lights On "an absurdly entertaining rock 'n' roll triumph," with huge hooks, sleazy riffs, and a band that sounds like the real thing.
+                      </CardDescription>
+                      <CardLink href="https://blabbermouth.net/reviews/all-lights-on" target="_blank" rel="noopener noreferrer">
+                        Read Full Review →
+                      </CardLink>
+                    </FeaturedCard>
+
+                    <FeaturedCard
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.8, delay: 0.2 }}
+                      viewport={{ once: true }}
+                    >
+                      <CardIcon>
+                        <img src="/CGCM.jpg" alt="CGCM Rock Radio" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                      </CardIcon>
+                      <CardTitle>CGCM Rock Radio - Album Review</CardTitle>
+                      <CardDescription>
+                        MetalMike71 writes that "the sound is raw, unfiltered and it almost feels like a live show."
+                      </CardDescription>
+                      <CardLink href="https://cgcmrockradio.com/smoking-snakes-all-lights-on-album-review/" target="_blank" rel="noopener noreferrer">
+                        Read Full Review →
+                      </CardLink>
+                    </FeaturedCard>
+
+                    <FeaturedCard
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.8, delay: 0.3 }}
+                      viewport={{ once: true }}
+                    >
+                      <CardIcon>
+                        <ReviewMark>Maximum Volume</ReviewMark>
+                      </CardIcon>
+                      <CardTitle>Maximum Volume Music - Album Review</CardTitle>
+                      <CardDescription>
+                        Andy Thorley says "this record shines into all the dark corners."
+                      </CardDescription>
+                      <CardLink href="https://maximumvolumemusic.com/review-smoking-snakes-all-lights-on-2026/" target="_blank" rel="noopener noreferrer">
+                        Read Full Review →
+                      </CardLink>
+                    </FeaturedCard>
+
+                    <FeaturedCard
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.8, delay: 0.4 }}
+                      viewport={{ once: true }}
+                    >
+                      <CardIcon>
+                        <ReviewMark>Woody's</ReviewMark>
+                      </CardIcon>
+                      <CardTitle>Woody's Rock Reviews - Album Review</CardTitle>
+                      <CardDescription>
+                        Woody calls All Lights On "one of the year's most entertaining melodic rock releases."
+                      </CardDescription>
+                      <CardLink href="https://www.woodysrockreviews.co.uk/home/album-reviews/smoking-snakes-all-lights-on" target="_blank" rel="noopener noreferrer">
                         Read Full Review →
                       </CardLink>
                     </FeaturedCard>
